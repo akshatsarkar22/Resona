@@ -10,7 +10,8 @@
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
     "postinstall": "prisma generate",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:parser": "tsx src/services/conversationContext.test.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.18.0",

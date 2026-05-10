@@ -5,14 +5,27 @@ export type ParsedIntent = {
   amountUsd: number | null;
   frequency: string | null;
   confidence: number;
+  missingFields?: string[];
   requiresConfirmation: boolean;
   summary: string;
+  normalizedText?: string;
+  walletAddress?: string | null;
+  settingName?: string | null;
+  settingValue?: string | number | boolean | null;
+  followUpQuestion?: string | null;
   swapAmountToken?: number | null;
   swapFromSymbol?: string | null;
   target?: string | null;
   route?: string | null;
   uiAction?: string | null;
   prefill?: Record<string, string> | null;
+  conversationContext?: {
+    hasPending: boolean;
+    pendingIntent: string | null;
+    missingFields: string[];
+    followUpQuestion: string | null;
+    updatedAt: string | null;
+  };
 };
 
 export type SafetyCheck = {
@@ -61,6 +74,20 @@ export type SimulateTradeResponse = {
   quoteExpiresAt: string;
   auditTrail: string[];
   summary: string;
+};
+
+export type QuotePreview = {
+  provider: "jupiter" | "local";
+  routeLabel: string;
+  inputAmount: number;
+  inputSymbol: string;
+  outputSymbol: string;
+  estimatedOutput: number;
+  estimatedOutputText: string;
+  priceImpactPct: number | null;
+  slippageBps: number;
+  expiresAt: string;
+  warning: string | null;
 };
 
 export type UserSettingsDto = {

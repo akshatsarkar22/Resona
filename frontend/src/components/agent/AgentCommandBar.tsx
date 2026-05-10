@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { BotIcon, Loader2Icon, MicIcon, MicOffIcon, SendIcon } from "lucide-react";
@@ -22,13 +22,8 @@ export function AgentCommandBar({ className }: { className?: string }) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    if (!voice.transcript) return;
-    setText(voice.transcript);
-  }, [voice.transcript]);
-
-  const run = async () => {
-    const command = text.trim();
+  const run = useCallback(async (input: string) => {
+    const command = input.trim();
     if (!command) return;
     setBusy(true);
     setError(null);
@@ -69,7 +64,22 @@ export function AgentCommandBar({ className }: { className?: string }) {
     } finally {
       setBusy(false);
     }
-  };
+  }, [address, navigate]);
+
+  useEffect(() => {
+    if (!voice.transcript) return;
+    setText(voice.transcript);
+    void run(voice.transcript);
+  }, [run, voice.transcript]);
+
+  const voiceMessage =
+    voice.status === "unsupported"
+      ? "Voice input is not supported in this browser. Chrome or Edge on localhost/HTTPS works best."
+      : voice.status === "error"
+        ? voice.error
+        : voice.status === "listening"
+          ? "Listening..."
+          : null;
 
   return (
     <div className={cn("grid gap-2", className)}>
@@ -81,7 +91,7 @@ export function AgentCommandBar({ className }: { className?: string }) {
           value={text}
           onChange={(event) => setText(event.target.value)}
           onKeyDown={(event) => {
-            if (event.key === "Enter") void run();
+            if (event.key === "Enter") void run(text);
           }}
           placeholder="Open portfolio, show DCA, start buying SOL"
           aria-label="AI navigation command"
@@ -112,7 +122,7 @@ export function AgentCommandBar({ className }: { className?: string }) {
           className="shadow-[0_0_24px_rgb(31_214_184_/_0.16)]"
           disabled={busy || !text.trim()}
           aria-label="Run agent command"
-          onClick={() => void run()}
+          onClick={() => void run(text)}
         >
           {busy ? (
             <Loader2Icon className="size-4 animate-spin" />
@@ -121,10 +131,13 @@ export function AgentCommandBar({ className }: { className?: string }) {
           )}
         </Button>
       </div>
-      {(status || error) && (
+      {(status || error || voiceMessage) && (
         <div className="flex items-center gap-2">
-          <Badge variant={error ? "destructive" : "secondary"} className="max-w-full whitespace-normal">
-            {error ?? status}
+          <Badge
+            variant={error || voice.status === "error" || voice.status === "unsupported" ? "destructive" : "secondary"}
+            className="max-w-full whitespace-normal"
+          >
+            {error ?? status ?? voiceMessage}
           </Badge>
         </div>
       )}

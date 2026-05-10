@@ -163,9 +163,9 @@ export function SettingsPage() {
               </div>
               <div className="flex items-center justify-between gap-5 rounded-xl border px-4 py-3">
                 <div>
-                  <p className="text-sm font-semibold">Simulation only</p>
+                  <p className="text-sm font-semibold">Simulation lock</p>
                   <p className="text-xs text-muted-foreground">
-                    Locks UI into rehearsable sends.
+                    Turn off for live quote previews only.
                   </p>
                 </div>
                 <Switch
@@ -204,8 +204,8 @@ export function SettingsPage() {
             <Alert>
               <AlertTitle>Operational truth</AlertTitle>
               <AlertDescription className="text-xs">
-                Empty allowlists mean Resona skips extra token gating besides the built-in known list —
-                tighten up when rehearsals should stay boring.
+                Empty allowlists mean Resona skips extra token gating besides the built-in known list.
+                Live mode does not submit transactions in this build; it only unlocks guarded live-preview language.
               </AlertDescription>
             </Alert>
 

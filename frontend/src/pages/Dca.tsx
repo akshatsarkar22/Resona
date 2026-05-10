@@ -36,7 +36,19 @@ import {
   Clock3Icon,
 } from "lucide-react";
 
-const TOKEN_OPTIONS = ["SOL", "JUP", "BONK", "USDC", "RAY", "ETH", "BTC", "WIF"];
+const TOKEN_OPTIONS = [
+  "SOL",
+  "JUP",
+  "BONK",
+  "USDC",
+  "RAY",
+  "ETH",
+  "BTC",
+  "WIF",
+  "PYTH",
+  "ORCA",
+  "MNDE",
+];
 
 export function DcaPage() {
   const wallet = useWallet().publicKey?.toBase58();

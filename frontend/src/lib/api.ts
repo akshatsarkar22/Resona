@@ -4,6 +4,7 @@ import type {
   ExecutionResult,
   ParsedIntent,
   PortfolioResponse,
+  QuotePreview,
   SafetyCheck,
   SimulateTradeResponse,
   UserSettingsDto,
@@ -40,9 +41,14 @@ async function json<T>(
 }
 
 export const api = {
-  parseCommand: (body: { text: string; walletAddress?: string }) =>
+  parseCommand: (body: { text: string; walletAddress?: string; sessionId?: string }) =>
     json<ParsedIntent>("/api/parse-command", {
       method: "POST",
+      body: JSON.stringify(body),
+    }),
+  conversationClear: (body: { walletAddress?: string; sessionId?: string }) =>
+    json<{ ok: true }>("/api/conversation-context", {
+      method: "DELETE",
       body: JSON.stringify(body),
     }),
   safetyCheck: (body: { walletAddress: string; parsedIntent: ParsedIntent }) =>
@@ -58,6 +64,11 @@ export const api = {
     confirmedByUser: true;
   }) =>
     json<SimulateTradeResponse>("/api/simulate-trade", {
+      method: "POST",
+      body: JSON.stringify(body),
+    }),
+  quotePreview: (body: { parsedIntent: ParsedIntent }) =>
+    json<QuotePreview>("/api/quote-preview", {
       method: "POST",
       body: JSON.stringify(body),
     }),

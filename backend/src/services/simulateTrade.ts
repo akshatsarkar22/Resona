@@ -7,6 +7,9 @@ const ROUGH_PRICES: Record<string, number> = {
   BONK: 0.00002,
   WIF: 2.4,
   RAY: 3,
+  PYTH: 0.32,
+  ORCA: 2.6,
+  MNDE: 0.14,
 };
 
 export function simulateTradeResult(
@@ -50,7 +53,11 @@ export function simulateTradeResult(
       summary: `Simulated buy — $${parsedIntent.amountUsd} ${parsedIntent.tokenOut} purchase (quotes are illustrative, not Jupiter).`,
     };
   }
-  if (parsedIntent.intent === "swap" && parsedIntent.tokenIn && parsedIntent.tokenOut) {
+  if (
+    (parsedIntent.intent === "swap" || parsedIntent.intent === "sell") &&
+    parsedIntent.tokenIn &&
+    parsedIntent.tokenOut
+  ) {
     const amt = parsedIntent.swapAmountToken ?? 1;
     return {
       simulated: true as const,

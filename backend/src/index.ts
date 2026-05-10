@@ -7,6 +7,7 @@ import { simulateRouter } from "./routes/simulate.js";
 import { dcaRouter } from "./routes/dca.js";
 import { settingsRouter } from "./routes/settings.js";
 import { activityRouter } from "./routes/activity.js";
+import { quoteRouter } from "./routes/quote.js";
 import { errorHandler, notFoundHandler } from "./middleware/errors.js";
 
 const app = express();
@@ -28,6 +29,7 @@ api.use(simulateRouter);
 api.use(dcaRouter);
 api.use(settingsRouter);
 api.use(activityRouter);
+api.use(quoteRouter);
 
 app.use("/api", api);
 

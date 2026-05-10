@@ -1,0 +1,116 @@
+[
+  {
+    "input": "Can you buy Solana for 5 dollars?",
+    "expected": {
+      "intent": "buy",
+      "amountUsd": 5,
+      "tokenIn": "USDC",
+      "tokenOut": "SOL",
+      "frequency": null,
+      "confidenceMin": 0.75,
+      "missingFields": [],
+      "requiresConfirmation": true,
+      "summary": "Buy $5 of SOL"
+    }
+  },
+  {
+    "input": "I want to purchase five dollar SOL",
+    "expected": {
+      "intent": "buy",
+      "amountUsd": 5,
+      "tokenIn": "USDC",
+      "tokenOut": "SOL",
+      "frequency": null,
+      "confidenceMin": 0.75,
+      "missingFields": [],
+      "requiresConfirmation": true,
+      "summary": "Buy $5 of SOL"
+    }
+  },
+  {
+    "input": "Put 10 bucks into SOL every Friday",
+    "expected": {
+      "intent": "create_dca",
+      "amountUsd": 10,
+      "tokenIn": "USDC",
+      "tokenOut": "SOL",
+      "frequency": "weekly",
+      "confidenceMin": 0.75,
+      "missingFields": [],
+      "requiresConfirmation": true,
+      "summary": "Invest $10 weekly into SOL"
+    }
+  },
+  {
+    "input": "Exchange 10 USDC into JUP",
+    "expected": {
+      "intent": "swap",
+      "amountUsd": null,
+      "tokenIn": "USDC",
+      "tokenOut": "JUP",
+      "swapAmountToken": 10,
+      "confidenceMin": 0.75,
+      "missingFields": [],
+      "requiresConfirmation": true,
+      "summary": "Swap 10 USDC to JUP"
+    }
+  },
+  {
+    "input": "Convert my USDC to Solana",
+    "expected": {
+      "intent": "swap",
+      "tokenIn": "USDC",
+      "tokenOut": "SOL",
+      "missingFields": ["swapAmountToken"],
+      "requiresConfirmation": true,
+      "followUpQuestion": "How much USDC would you like to swap?"
+    }
+  },
+  {
+    "input": "Show me how my wallet is doing",
+    "expected": {
+      "intent": "portfolio",
+      "amountUsd": null,
+      "tokenIn": null,
+      "tokenOut": null,
+      "frequency": null,
+      "confidenceMin": 0.75,
+      "missingFields": [],
+      "requiresConfirmation": false,
+      "summary": "Show portfolio"
+    }
+  },
+  {
+    "input": "What coins do I have?",
+    "expected": {
+      "intent": "portfolio",
+      "confidenceMin": 0.75,
+      "missingFields": [],
+      "requiresConfirmation": false,
+      "summary": "Show portfolio"
+    }
+  },
+  {
+    "input": "Set my trade limit to 25 dollars",
+    "expected": {
+      "intent": "update_settings",
+      "amountUsd": 25,
+      "settingName": "maxTradeUsd",
+      "settingValue": 25,
+      "confidenceMin": 0.75,
+      "missingFields": [],
+      "requiresConfirmation": true,
+      "summary": "Set max trade limit to $25"
+    }
+  },
+  {
+    "input": "Buy SOL",
+    "expected": {
+      "intent": "buy",
+      "tokenOut": "SOL",
+      "missingFields": ["amountUsd"],
+      "requiresConfirmation": true,
+      "followUpQuestion": "How many dollars of SOL would you like to buy?"
+    }
+  }
+]

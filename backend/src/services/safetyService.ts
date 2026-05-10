@@ -75,7 +75,7 @@ export async function runSafetyCheck(
         `Trade exceeds your max trade limit of $${row.maxTradeUsd.toFixed(2)}.`
       );
   }
-  if (parsedIntent.intent === "dca_setup") {
+  if (parsedIntent.intent === "dca_setup" || parsedIntent.intent === "create_dca") {
     blockIfBad(parsedIntent.tokenOut);
     const usd = parsedIntent.amountUsd ?? 0;
     if (usd > row.maxTradeUsd)
@@ -83,12 +83,29 @@ export async function runSafetyCheck(
         `DCA amount exceeds your max trade setting ($${row.maxTradeUsd.toFixed(2)}).`
       );
   }
-  if (parsedIntent.intent === "swap") {
+  if (parsedIntent.intent === "swap" || parsedIntent.intent === "sell") {
     blockIfBad(parsedIntent.tokenIn);
     blockIfBad(parsedIntent.tokenOut);
     warnings.push(
       "Swaps quote token quantities — fiat caps aren't auto-applied to every route in this MVP."
     );
+  }
+
+  if (
+    [
+      "dca_pause",
+      "dca_resume",
+      "dca_delete",
+      "dca_update_amount",
+      "update_settings",
+    ].includes(parsedIntent.intent)
+  ) {
+    blockIfBad(parsedIntent.tokenOut);
+    const usd = parsedIntent.amountUsd ?? 0;
+    if (usd > row.maxTradeUsd)
+      blockedReasons.push(
+        `DCA amount exceeds your max trade setting ($${row.maxTradeUsd.toFixed(2)}).`
+      );
   }
 
   if (parsedIntent.intent === "unknown")

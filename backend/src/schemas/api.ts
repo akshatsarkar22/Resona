@@ -7,19 +7,35 @@ export const parsedIntentSchema = z.object({
   amountUsd: z.number().nullable(),
   frequency: z.string().nullable(),
   confidence: z.number().min(0).max(1),
+  missingFields: z.array(z.string()).optional().default([]),
   requiresConfirmation: z.boolean(),
   summary: z.string(),
+  normalizedText: z.string().optional(),
+  walletAddress: z.string().nullable().optional(),
+  settingName: z.string().nullable().optional(),
+  settingValue: z.union([z.string(), z.number(), z.boolean()]).nullable().optional(),
+  followUpQuestion: z.string().nullable().optional(),
   swapAmountToken: z.number().nullable().optional(),
   swapFromSymbol: z.string().nullable().optional(),
   target: z.string().nullable().optional(),
   route: z.string().nullable().optional(),
   uiAction: z.string().nullable().optional(),
   prefill: z.record(z.string(), z.string()).nullable().optional(),
+  conversationContext: z
+    .object({
+      hasPending: z.boolean(),
+      pendingIntent: z.string().nullable(),
+      missingFields: z.array(z.string()),
+      followUpQuestion: z.string().nullable(),
+      updatedAt: z.string().nullable(),
+    })
+    .optional(),
 });
 
 export const parseCommandBodySchema = z.object({
   text: z.string().min(1, "Command text is required"),
   walletAddress: z.string().min(32).max(64).optional(),
+  sessionId: z.string().min(8).max(128).optional(),
 });
 
 export const safetyCheckBodySchema = z.object({
@@ -31,6 +47,10 @@ export const simulateTradeBodySchema = z.object({
   walletAddress: z.string().min(32).max(64),
   parsedIntent: parsedIntentSchema,
   confirmedByUser: z.literal(true),
+});
+
+export const quotePreviewBodySchema = z.object({
+  parsedIntent: parsedIntentSchema,
 });
 
 export const dcaPostSchema = z.object({

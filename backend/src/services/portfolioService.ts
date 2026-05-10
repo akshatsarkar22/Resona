@@ -7,6 +7,9 @@ const MOCK_PRICES: Record<string, number> = {
   BONK: 0.000018,
   WIF: 2.42,
   RAY: 3.15,
+  PYTH: 0.32,
+  ORCA: 2.6,
+  MNDE: 0.14,
 };
 
 export interface PortfolioTokenRow {
